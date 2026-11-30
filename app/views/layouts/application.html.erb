@@ -23,7 +23,24 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="flex flex-col min-h-screen bg-gray-50 text-gray-800">
+    <!-- ヘッダー（左上にロゴ） -->
+    <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+      <%= link_to "ガチャ散歩", root_path, class: "text-xl font-bold text-emerald-700 hover:text-emerald-600" %>
+    </header>
+
+    <!-- メインエリア（各ページの中身がここに入る） -->
+    <main class="flex-grow flex items-center justify-center">
+      <%= yield %>
+    </main>
+
+    <!-- フッター（下に利用規約とプライバシーポリシー） -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+      <div class="flex justify-center space-x-6 mb-2">
+        <%= link_to "利用規約", "#", class: "hover:text-gray-800 hover:underline" %>
+        <%= link_to "プライバシーポリシー", "#", class: "hover:text-gray-800 hover:underline" %>
+      </div>
+      <p class="text-xs text-gray-400">&copy; 2026 ガチャ散歩</p>
+    </footer>
   </body>
 </html>
