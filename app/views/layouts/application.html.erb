@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Myapp" %></title>
+    <title><%= content_for(:title) || "ガチャ散歩" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Myapp">
@@ -23,10 +23,21 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
+
   <body class="flex flex-col min-h-screen bg-gray-50 text-gray-800">
     <!-- ヘッダー（左上にロゴ） -->
     <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
       <%= link_to "ガチャ散歩", root_path, class: "text-xl font-bold text-emerald-700 hover:text-emerald-600" %>
+      
+      <nav class="flex items-center space-x-4 text-sm">
+        <% if user_signed_in? %>
+          <span class="text-gray-600"><%= current_user.name %> さん</span>
+          <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "text-gray-600 hover:text-red-600 font-medium cursor-pointer" %>
+        <% else %>
+          <%= link_to "新規登録", new_user_registration_path, class: "text-emerald-700 hover:text-emerald-600 font-medium" %>
+          <%= link_to "ログイン", new_user_session_path, class: "text-gray-600 hover:text-gray-800 font-medium" %>
+        <% end %>
+      </nav>
     </header>
 
     <!-- メインエリア（各ページの中身がここに入る） -->
