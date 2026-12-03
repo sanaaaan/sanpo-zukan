@@ -19,6 +19,6 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     # 新規登録（sign_up）のときに :name を保存できるように許可する
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name ])
   end
 end

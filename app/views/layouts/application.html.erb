@@ -4,7 +4,7 @@
     <title><%= content_for(:title) || "ガチャ散歩" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Myapp">
+    <meta name="application-name" content="ガチャ散歩">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -24,34 +24,14 @@
   </head>
 
 
-  <body class="flex flex-col min-h-screen bg-gray-50 text-gray-800">
-    <!-- ヘッダー（左上にロゴ） -->
-    <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-      <%= link_to "ガチャ散歩", root_path, class: "text-xl font-bold text-emerald-700 hover:text-emerald-600" %>
-      
-      <nav class="flex items-center space-x-4 text-sm">
-        <% if user_signed_in? %>
-          <span class="text-gray-600"><%= current_user.name %> さん</span>
-          <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "text-gray-600 hover:text-red-600 font-medium cursor-pointer" %>
-        <% else %>
-          <%= link_to "新規登録", new_user_registration_path, class: "text-emerald-700 hover:text-emerald-600 font-medium" %>
-          <%= link_to "ログイン", new_user_session_path, class: "text-gray-600 hover:text-gray-800 font-medium" %>
-        <% end %>
-      </nav>
-    </header>
+  <body class="flex flex-col min-h-screen bg-gradient-to-b from-emerald-50 via-teal-50/40 to-amber-50/30 text-gray-800">
+    <%= render "shared/header" %>
 
     <!-- メインエリア（各ページの中身がここに入る） -->
     <main class="flex-grow flex items-center justify-center">
       <%= yield %>
     </main>
 
-    <!-- フッター（下に利用規約とプライバシーポリシー） -->
-    <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-500">
-      <div class="flex justify-center space-x-6 mb-2">
-        <%= link_to "利用規約", "#", class: "hover:text-gray-800 hover:underline" %>
-        <%= link_to "プライバシーポリシー", "#", class: "hover:text-gray-800 hover:underline" %>
-      </div>
-      <p class="text-xs text-gray-400">&copy; 2026 ガチャ散歩</p>
-    </footer>
+    <%= render "shared/footer" %>
   </body>
 </html>
