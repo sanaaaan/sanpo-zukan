@@ -47,7 +47,7 @@ gacha_items = [
 
 
 
-
+  
 ]
 
 gacha_items.each do |content|
