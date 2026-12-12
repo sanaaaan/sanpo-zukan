@@ -1,0 +1,26 @@
+<div class="max-w-xl mx-auto mt-6 px-4 text-center">
+  <h1 class="text-5xl font-bold text-gray-800 mb-12">今日の散歩ガチャ</h1>
+
+  <% if @today_log.present? %>
+    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 shadow-sm mb-6">
+      <p class="text-lg font-semibold text-amber-700 mb-2">
+        <%= Date.current.strftime("%Y年%m月%d日") %> のお題
+      </p>
+      <p class="text-2xl font-bold text-gray-900 my-4 leading-relaxed">
+        <%= @today_log.gacha_item.content %>
+      </p>
+      <p class="text-sm text-gray-600 mt-4">
+        本日のガチャは終了しました。また明日引けます！
+      </p>
+    </div>
+  <% else %>
+    <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm mb-6">
+      <p class="text-gray-600 mb-6 leading-relaxed">
+        1日1回ガチャを引いて、<br>今日のお散歩テーマを決めましょう！
+      </p>
+      <%= button_to "🎲 ガチャを引く！", gacha_path, method: :post,
+            data: { turbo_submits_with: "抽選中..." },
+            class: "bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-400 text-white font-bold text-lg py-4 px-8 rounded-full shadow-md transition cursor-pointer" %>
+    </div>
+  <% end %>
+</div>
