@@ -14,7 +14,7 @@ class GachasController < ApplicationController
     end
 
     # ② 登録されているお題からランダムに1つ選ぶ
-    item = GachaItem.order("RANDOM()").first
+    item = GachaItem.all.sample
 
     # ③ お題が0件だった場合の安全対策
     if item.nil?
