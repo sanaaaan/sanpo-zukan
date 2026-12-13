@@ -1,0 +1,56 @@
+<div class="max-w-xl mx-auto mt-6 px-4">
+  <h1 class="text-2xl font-bold text-gray-800 text-center mb-8">お散歩の記録を投稿する</h1>
+
+  <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+    <%= form_with model: @post, local: true, class: "space-y-6" do |f| %>
+      <%# ▼ バリデーションエラーがある場合のメッセージ表示 %>
+      <% if @post.errors.any? %>
+        <div class="bg-red-50 border border-red-300 text-red-700 rounded-xl p-4 text-sm">
+          <p class="font-bold mb-1">入力内容を確認してください：</p>
+          <ul class="list-disc list-inside space-y-1">
+            <% @post.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# ① お題（未投稿のガチャ履歴）の選択プルダウン %>
+      <div>
+        <%= f.label :gacha_log_id, "投稿するお題を選択", class: "block text-sm font-bold text-gray-700 mb-2" %>
+        <%= f.collection_select :gacha_log_id,
+              @unposted_logs,
+              :id,
+              ->(log) { "#{log.draw_date.strftime('%Y/%m/%d')}：#{log.gacha_item.content}" },
+              {},
+              class: "w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" %>
+        <p class="text-xs text-gray-500 mt-1">※まだ投稿していないガチャの履歴から選べます</p>
+      </div>
+
+      <%# ② 写真のアップロード %>
+      <div>
+        <%= f.label :image, "見つけた写真（必須）", class: "block text-sm font-bold text-gray-700 mb-2" %>
+        <%= f.file_field :image, accept: "image/*",
+              class: "block w-full text-sm text-gray-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" %>
+      </div>
+
+      <%# ③ 一言メモ %>
+      <div>
+        <%= f.label :memo, "一言メモ（任意・100文字まで）", class: "block text-sm font-bold text-gray-700 mb-2" %>
+        <%= f.text_area :memo, rows: 3, maxlength: 100, placeholder: "見つけた場所や感想をひとこと残しましょう！",
+              class: "w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" %>
+      </div>
+
+      <%# ④ 送信ボタン・戻るリンク %>
+      <div class="pt-2 text-center space-y-4">
+        <%= f.submit "この内容で投稿する",
+              data: { turbo_submits_with: "投稿中..." },
+              class: "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-3.5 px-6 rounded-full shadow-md transition cursor-pointer" %>
+
+        <div>
+          <%= link_to "ガチャ画面に戻る", gacha_path, class: "text-sm text-gray-500 hover:text-gray-700 underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

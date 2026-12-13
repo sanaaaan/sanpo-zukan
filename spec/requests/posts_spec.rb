@@ -1,0 +1,74 @@
+require "rails_helper"
+
+RSpec.describe "Posts", type: :request do
+  let(:user) { create(:user) }
+  let!(:gacha_log) { create(:gacha_log, user: user, draw_date: Date.current) }
+  let(:image_file) { fixture_file_upload("spec/fixtures/files/test_image.jpg", "image/jpeg") }
+
+  describe "GET /posts/new（新規投稿画面）" do
+    context "ログインしている場合" do
+      before { sign_in user }
+
+      it "未投稿のガチャ履歴があれば投稿画面とお題が正常に表示されること" do
+        get new_post_path
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(gacha_log.gacha_item.content)
+      end
+
+      it "未投稿のガチャ履歴が1件もなければガチャ画面へリダイレクトされること" do
+        create(:post, user: user, gacha_log: gacha_log)
+        get new_post_path
+        expect(response).to redirect_to(gacha_path)
+      end
+    end
+
+    context "ログインしていない場合" do
+      it "ログイン画面にリダイレクトされること" do
+        get new_post_path
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
+  describe "POST /posts（投稿保存処理）" do
+    context "ログインしている場合" do
+      before { sign_in user }
+
+      it "画像とメモを入力すれば投稿が1件増え、ガチャ画面へリダイレクトされること" do
+        expect {
+          post posts_path, params: { post: { gacha_log_id: gacha_log.id, image: image_file, memo: "楽しいお散歩でした" } }
+        }.to change(Post, :count).by(1)
+
+        expect(response).to redirect_to(gacha_path)
+      end
+
+      it "画像が未添付の場合は保存されず、422エラーでフォームを再表示すること" do
+        expect {
+          post posts_path, params: { post: { gacha_log_id: gacha_log.id, memo: "画像なし" } }
+        }.not_to change(Post, :count)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it "他人のガチャ履歴IDが指定された場合は保存されず、ガチャ画面へリダイレクトされること" do
+        other_log = create(:gacha_log)
+
+        expect {
+          post posts_path, params: { post: { gacha_log_id: other_log.id, image: image_file, memo: "不正リクエスト" } }
+        }.not_to change(Post, :count)
+
+        expect(response).to redirect_to(gacha_path)
+      end
+    end
+
+    context "ログインしていない場合" do
+      it "投稿できずログイン画面にリダイレクトされること" do
+        expect {
+          post posts_path, params: { post: { gacha_log_id: gacha_log.id, image: image_file, memo: "未ログイン" } }
+        }.not_to change(Post, :count)
+
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+end
