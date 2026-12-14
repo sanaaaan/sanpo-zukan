@@ -40,6 +40,14 @@
           <span>投稿日：<%= @post.created_at.strftime("%Y/%m/%d %H:%M") %></span>
         </div>
       </div>
+       <%# 自分の投稿の場合のみ削除ボタンを表示 %>
+      <% if @post.user == current_user %>
+        <div class="mt-6 pt-4 border-t border-gray-100 text-right">
+          <%= button_to "この投稿を削除する", post_path(@post), method: :delete,
+                data: { turbo_confirm: "本当にこの投稿を削除しますか？" },
+                class: "text-sm font-bold text-red-600 hover:text-red-800 cursor-pointer" %>
+        </div>
+      <% end %>
     </div>
   </article>
 </div>

@@ -126,4 +126,40 @@ RSpec.describe "Posts", type: :request do
       end
     end
   end
+
+  describe "DELETE /posts/:id（投稿削除処理）" do
+    let!(:post_record) { create(:post, user: user, gacha_log: gacha_log) }
+
+    context "ログインしている場合" do
+      before { sign_in user }
+
+      it "自分の投稿であれば削除でき、投稿一覧画面へリダイレクトされること" do
+        expect {
+          delete post_path(post_record)
+        }.to change(Post, :count).by(-1)
+
+        expect(response).to redirect_to(posts_path)
+      end
+
+      it "他人の投稿は削除できないこと" do
+        other_post = create(:post)
+
+        expect {
+          delete post_path(other_post)
+        }.not_to change(Post, :count)
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "ログインしていない場合" do
+      it "削除できずログイン画面にリダイレクトされること" do
+        expect {
+          delete post_path(post_record)
+        }.not_to change(Post, :count)
+
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
 end
