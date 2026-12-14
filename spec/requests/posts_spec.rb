@@ -37,6 +37,29 @@ RSpec.describe "Posts", type: :request do
     end
   end
 
+  describe "GET /posts/:id（投稿詳細画面）" do
+    let!(:post_record) { create(:post, user: user, gacha_log: gacha_log, memo: "詳細画面用のメモ") }
+
+    context "ログインしている場合" do
+      before { sign_in user }
+
+      it "投稿詳細画面が正常に表示され、お題・メモ・投稿者名が表示されること" do
+        get post_path(post_record)
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(gacha_log.gacha_item.content)
+        expect(response.body).to include("詳細画面用のメモ")
+        expect(response.body).to include(user.name)
+      end
+    end
+
+    context "ログインしていない場合" do
+      it "ログイン画面にリダイレクトされること" do
+        get post_path(post_record)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
   describe "GET /posts/new（新規投稿画面）" do
     context "ログインしている場合" do
       before { sign_in user }

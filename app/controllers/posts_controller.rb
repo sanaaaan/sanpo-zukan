@@ -7,6 +7,11 @@ class PostsController < ApplicationController
                  .order(created_at: :desc)
   end
 
+  def show
+    @post = Post.includes(:user, image_attachment: :blob, gacha_log: :gacha_item)
+                .find(params[:id])
+  end
+
   def new
     # 未投稿のガチャ履歴が1件もなければガチャ画面へ案内する
     if @unposted_logs.empty?

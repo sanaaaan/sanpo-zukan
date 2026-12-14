@@ -9,40 +9,42 @@
     <%# 投稿がある場合：スマホ1列・タブレット2列・PC3列のグリッド表示 %>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <% @posts.each do |post| %>
-        <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-          <%# ① 写真エリア（写真あり・なしどちらでも高さを揃えてレイアウト崩れを防止） %>
-          <div class="w-full h-56 bg-gray-100 overflow-hidden flex items-center justify-center">
-            <% if post.image.attached? %>
-              <%= image_tag post.image, alt: post.gacha_log.gacha_item.content, class: "w-full h-full object-cover" %>
-            <% else %>
-              <span class="text-gray-400 text-sm">写真なし</span>
-            <% end %>
-          </div>
-
-          <%# ② お題・一言メモ・投稿日・ユーザー名エリア %>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <%# お題バッジ %>
-              <p class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">
-                <%= post.gacha_log.gacha_item.content %>
-              </p>
-
-              <%# 一言メモ（入力されている場合のみ表示） %>
-              <% if post.memo.present? %>
-                <p class="text-gray-800 text-sm leading-relaxed mb-4 break-words">
-                  <%= post.memo %>
-                </p>
+       <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <%= link_to post_path(post), class: "flex-1 flex flex-col" do %>
+            <%# ① 写真エリア %>
+            <div class="w-full h-56 bg-gray-100 overflow-hidden flex items-center justify-center">
+              <% if post.image.attached? %>
+                <%= image_tag post.image, alt: post.gacha_log.gacha_item.content, class: "w-full h-full object-cover" %>
+              <% else %>
+                <span class="text-gray-400 text-sm">写真なし</span>
               <% end %>
             </div>
 
-            <%# 投稿者名と投稿日時 %>
-            <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-              <span class="font-semibold text-gray-700"><%= post.user.name %></span>
-              <time datetime="<%= post.created_at.iso8601 %>">
-                <%= post.created_at.strftime("%Y/%m/%d %H:%M") %>
-              </time>
+            <%# ② お題・一言メモ・投稿日・ユーザー名エリア %>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <%# お題バッジ %>
+                <p class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  <%= post.gacha_log.gacha_item.content %>
+                </p>
+
+                <%# 一言メモ（入力されている場合のみ表示） %>
+                <% if post.memo.present? %>
+                  <p class="text-gray-800 text-sm leading-relaxed mb-4 break-words">
+                    <%= post.memo %>
+                  </p>
+                <% end %>
+              </div>
+
+              <%# 投稿者名と投稿日時 %>
+              <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <span class="font-semibold text-gray-700"><%= post.user.name %></span>
+                <time datetime="<%= post.created_at.iso8601 %>">
+                  <%= post.created_at.strftime("%Y/%m/%d %H:%M") %>
+                </time>
+              </div>
             </div>
-          </div>
+          <% end %>
         </article>
       <% end %>
     </div>
