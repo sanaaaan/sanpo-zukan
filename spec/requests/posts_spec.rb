@@ -5,6 +5,38 @@ RSpec.describe "Posts", type: :request do
   let!(:gacha_log) { create(:gacha_log, user: user, draw_date: Date.current) }
   let(:image_file) { fixture_file_upload("spec/fixtures/files/test_image.jpg", "image/jpeg") }
 
+
+  describe "GET /posts（投稿一覧画面）" do
+    context "ログインしている場合" do
+      before { sign_in user }
+
+      it "投稿一覧画面が正常に表示され、投稿内容（お題・メモ）が表示されること" do
+        create(:post, user: user, gacha_log: gacha_log, memo: "一番目の投稿メモ")
+
+        get posts_path
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(gacha_log.gacha_item.content)
+        expect(response.body).to include("一番目の投稿メモ")
+      end
+
+      it "投稿日時の新しい順に並んでいること" do
+        older_log = create(:gacha_log, user: user, draw_date: Date.yesterday)
+        create(:post, user: user, gacha_log: older_log, memo: "古い投稿メモ", created_at: 1.day.ago)
+        create(:post, user: user, gacha_log: gacha_log, memo: "新しい投稿メモ", created_at: Time.current)
+
+        get posts_path
+        expect(response.body.index("新しい投稿メモ")).to be < response.body.index("古い投稿メモ")
+      end
+    end
+
+    context "ログインしていない場合" do
+      it "ログイン画面にリダイレクトされること" do
+        get posts_path
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
   describe "GET /posts/new（新規投稿画面）" do
     context "ログインしている場合" do
       before { sign_in user }
@@ -34,12 +66,12 @@ RSpec.describe "Posts", type: :request do
     context "ログインしている場合" do
       before { sign_in user }
 
-      it "画像とメモを入力すれば投稿が1件増え、ガチャ画面へリダイレクトされること" do
+      it "画像とメモを入力すれば投稿が1件増え、投稿一覧画面へリダイレクトされること" do
         expect {
           post posts_path, params: { post: { gacha_log_id: gacha_log.id, image: image_file, memo: "楽しいお散歩でした" } }
         }.to change(Post, :count).by(1)
 
-        expect(response).to redirect_to(gacha_path)
+        expect(response).to redirect_to(posts_path)
       end
 
       it "画像が未添付の場合は保存されず、422エラーでフォームを再表示すること" do
