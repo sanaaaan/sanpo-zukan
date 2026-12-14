@@ -39,6 +39,12 @@ class PostsController < ApplicationController
     end
   end
 
+  def destroy
+    post = current_user.posts.find(params[:id])
+    post.destroy
+    redirect_to posts_path, notice: "投稿を削除しました。"
+  end
+
   private
 
   # ログイン中のユーザーが引いたガチャのうち、「まだ投稿していない履歴」を新しい順に取得
