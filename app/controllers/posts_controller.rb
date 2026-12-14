@@ -1,6 +1,11 @@
 class PostsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_unposted_logs
+  before_action :set_unposted_logs, only: %i[new create]
+
+  def index
+    @posts = Post.includes(:user, image_attachment: :blob, gacha_log: :gacha_item)
+                 .order(created_at: :desc)
+  end
 
   def new
     # 未投稿のガチャ履歴が1件もなければガチャ画面へ案内する
@@ -23,7 +28,7 @@ class PostsController < ApplicationController
     end
 
     if @post.save
-      redirect_to gacha_path, notice: "お散歩の記録を投稿しました！"
+      redirect_to posts_path, notice: "お散歩の記録を投稿しました！"
     else
       render :new, status: :unprocessable_entity
     end

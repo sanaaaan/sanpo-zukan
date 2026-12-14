@@ -3,8 +3,8 @@
 
   <nav class="flex items-center space-x-4 text-sm">
     <% if user_signed_in? %>
-      <%= link_to "ガチャページ", "#", class: "text-gray-600 hover:text-emerald-700 font-medium" %>
-      <%= link_to "一覧ページ", "#", class: "text-gray-600 hover:text-emerald-700 font-medium" %>
+      <%= link_to "ガチャページ", gacha_path, class: "text-gray-600 hover:text-emerald-700 font-medium" %>
+      <%= link_to "一覧ページ", posts_path, class: "text-gray-600 hover:text-emerald-700 font-medium" %>
       <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "text-gray-600 hover:text-red-600 font-medium cursor-pointer" %>
     <% else %>
       <%= link_to "新規登録", new_user_registration_path, class: "text-emerald-700 hover:text-emerald-600 font-medium" %>
