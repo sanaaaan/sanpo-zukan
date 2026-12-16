@@ -6,13 +6,13 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   # 新規登録後の移動先
-  def after_sign_up_path_for(resource)
-    root_path
+  def after_sign_up_path_for(_resource)
+    gacha_path
   end
 
   # ログイン後の移動先
-  def after_sign_in_path_for(resource)
-    root_path
+  def after_sign_in_path_for(_resource)
+    gacha_path
   end
 
   protected
