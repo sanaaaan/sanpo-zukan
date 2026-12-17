@@ -1,0 +1,20 @@
+ja:
+  errors:
+    messages:
+      not_saved:
+        one: "エラーが発生したため%{resource}を保存できませんでした："
+        other: "%{count}件のエラーが発生したため%{resource}を保存できませんでした："
+  devise:
+    registrations:
+      signed_up: "アカウント登録が完了しました！"
+      updated: "アカウント情報を更新しました。"
+      destroyed: "アカウントを削除しました。"
+    sessions:
+      signed_in: "ログインしました！"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "すでにログアウトしています。"
+    failure:
+      already_authenticated: "すでにログインしています。"
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      not_found_in_database: "メールアドレスまたはパスワードが正しくありません。"
+      unauthenticated: "ログインまたはアカウント登録が必要です。"
